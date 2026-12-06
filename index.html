@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>生活環境與心理特質調查 | Living Environment & Mind Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F0;
+      --bg-subtle: #EAECE6;
+      --surface: #FFFFFF;
+      --surface-tint: #F8FAF7;
+      --ink: #1B2420;
+      --ink-secondary: #485650;
+      --ink-muted: #707E78;
+      --border: #DCE2DC;
+      --border-strong: #C2CCC4;
+      --accent: #25594B;
+      --accent-hover: #1B4439;
+      --accent-soft: #E6F2EE;
+      --accent-border: #9CC7BA;
+      --warm: #B36136;
+      --warm-soft: #F9EFE9;
+      --warm-border: #E5BEA8;
+      --success: #1E6B4B;
+      --success-soft: #E6F5EE;
+      --danger: #B43737;
+      --danger-soft: #FCECEC;
+      --shadow-sm: 0 1px 2px rgba(27, 36, 32, 0.05);
+      --shadow-md: 0 8px 24px rgba(27, 36, 32, 0.06);
+      --shadow-lg: 0 16px 40px rgba(27, 36, 32, 0.10);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============ TOP BAR ============ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 245, 240, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.2; }
+
+    .topbar-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .segmented button svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .segmented button:hover { color: var(--ink); }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .progress-track { width: 100%; height: 3px; background: var(--bg-subtle); overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #3D8B74);
+      transition: width 0.35s ease;
+    }
+
+    /* ============ MODE CONTAINER ============ */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      transition: max-width 0.3s ease;
+    }
+
+    body.mode-mobile .app-shell {
+      max-width: 448px;
+      padding: 18px 14px 104px;
+    }
+
+    @media (min-width: 600px) {
+      body.mode-mobile .app-shell {
+        margin-top: 18px;
+        margin-bottom: 36px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        border-radius: 32px;
+        box-shadow: var(--shadow-lg);
+        padding: 20px 18px 104px;
+        min-height: calc(100vh - 110px);
+        position: relative;
+      }
+    }
+
+    /* ============ DESKTOP LAYOUT ============ */
+    .desktop-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    body.mode-mobile .desktop-layout { display: block; }
+    @media (max-width: 900px) { .desktop-layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.mode-mobile .sidebar { display: none; }
+    @media (max-width: 900px) { .sidebar { display: none; } }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .sidebar-count { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+    .nav-item button {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-item button:hover { background: var(--bg-subtle); color: var(--ink); }
+
+    .nav-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .nav-num {
+      font-size: 11px;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item button.done .nav-num { background: var(--success-soft); color: var(--success); }
+
+    .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+
+    .nav-frac {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-item button.done .nav-frac { color: var(--success); }
+
+    .sidebar-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ============ HERO CARD ============ */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 34px 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent) 0%, #3E8470 55%, var(--warm) 100%);
+    }
+
+    body.mode-mobile .hero-card {
+      padding: 24px 18px 22px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.3vw, 34px);
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .intro-block {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.2px;
+      color: var(--ink-secondary);
+    }
+
+    .intro-block h2 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .intro-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-start-wrap { margin-top: 20px; display: none; }
+    body.mode-mobile .hero-start-wrap { display: block; }
+
+    /* ============ PART / GROUP SECTIONS ============ */
+    .part-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      scroll-margin-top: 84px;
+    }
+
+    body.mode-mobile .part-section {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .section-num.part-warm { background: var(--warm); }
+
+    .section-theme { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+    .section-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-status.complete { background: var(--success-soft); color: var(--success); }
+
+    .part-note {
+      background: var(--surface-tint);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 11px 15px;
+      margin-bottom: 18px;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+    }
+
+    .part-note.warm-note { border-left-color: var(--warm); background: #FCF8F5; }
+
+    /* ============ PART 1: DEMOGRAPHICS / LIFESTYLE ============ */
+    .demo-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .demo-group {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .demo-group.answered { background: var(--surface); border-color: var(--accent-border); }
+
+    .demo-group.error-highlight,
+    .likert-card.error-highlight {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .demo-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .demo-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .demo-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .demo-chip:hover { border-color: var(--accent-border); background: #FCFDFD; }
+
+    .demo-chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .radio-indicator {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .demo-chip.selected .radio-indicator { border-color: var(--accent); background: var(--accent); }
+
+    .radio-indicator::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      transform: scale(0);
+      transition: transform 0.16s ease;
+    }
+
+    .demo-chip.selected .radio-indicator::after { transform: scale(1); }
+
+    /* ============ PART 2 & 3: 1-5 LIKERT CARDS ============ */
+    .likert-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .likert-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    body.mode-mobile .likert-card { padding: 15px 14px; }
+
+    .likert-card.answered { background: var(--surface); border-color: var(--accent-border); }
+
+    .likert-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .q-badge.warm-badge { color: var(--warm); background: var(--warm-soft); }
+
+    .likert-question {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.58;
+    }
+
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    body.mode-mobile .scale-row { gap: 6px; }
+
+    .scale-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      height: 44px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scale-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: #FCFDFD;
+    }
+
+    .scale-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 89, 75, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .scale-btn.selected.warm-selected {
+      background: var(--warm);
+      border-color: var(--warm);
+      box-shadow: 0 3px 10px rgba(179, 97, 54, 0.25);
+    }
+
+    .scale-anchors {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .anchor-left { text-align: left; max-width: 48%; }
+    .anchor-right { text-align: right; max-width: 48%; }
+
+    /* ============ MOBILE STEPPER BAR ============ */
+    .mobile-step-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    body.mode-mobile .mobile-step-header.active { display: flex; }
+
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 95;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    body.mode-mobile .mobile-bottom-bar.active { display: block; }
+
+    .mobile-bottom-inner {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 89, 75, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-subtle); }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--bg-subtle); color: var(--ink); }
+
+    .flex-1 { flex: 1; }
+
+    /* ============ DESKTOP SUBMIT CARD ============ */
+    .submit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.mode-mobile .submit-card { display: none; }
+    .submit-info h3 { font-family: var(--font-serif); font-size: 19px; margin-bottom: 4px; }
+    .submit-info p { font-size: 13.5px; color: var(--ink-muted); }
+
+    .validation-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1px solid #E5B3B3;
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .validation-banner.visible { display: block; }
+
+    /* ============ COMPLETION SCREEN ============ */
+    .result-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card.visible { display: block; }
+    body.mode-mobile .result-card { padding: 24px 18px; border-radius: var(--radius-md); }
+
+    .result-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--success-soft);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .result-title { font-family: var(--font-serif); font-size: 26px; margin-bottom: 8px; }
+    .result-lead { font-size: 15px; color: var(--ink-secondary); margin-bottom: 10px; }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 14px 0 22px;
+    }
+
+    .sync-status.ok { background: var(--success-soft); color: var(--success); }
+    .sync-status.warn { background: #FFF6E0; color: #8A5E00; }
+    .sync-status.err { background: var(--danger-soft); color: var(--danger); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0 24px;
+    }
+
+    .summary-item {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .summary-label { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .summary-score { font-size: 18px; font-weight: 700; color: var(--accent); }
+    .summary-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body.mode-mobile .toast { bottom: 84px; }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      .segmented button { padding: 5px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">EM</div>
+        <div class="brand-text">
+          <div class="brand-title" id="brandTitle">生活環境與心理特質調查</div>
+          <div class="brand-sub" id="brandSub">Living Environment & Psychological Traits Survey</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="group" aria-label="Display layout mode">
+          <button type="button" id="btnModeDesktop" onclick="setViewMode('desktop')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span id="lblDesktop">電腦版</span>
+          </button>
+          <button type="button" id="btnModeMobile" onclick="setViewMode('mobile')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span id="lblMobile">手機版</span>
+          </button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Language switch">
+          <button type="button" id="btnLangZh" onclick="setLanguage('zh')">繁體中文</button>
+          <button type="button" id="btnLangEn" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="desktop-layout" id="surveyWorkspace">
+      <aside class="sidebar" aria-label="Survey sections">
+        <div class="sidebar-header">
+          <span class="sidebar-title" id="sidebarTitle">問卷進度</span>
+          <span class="sidebar-count" id="sidebarCount">0 / 37</span>
+        </div>
+        <ul class="nav-list" id="sidebarNav"></ul>
+        <div class="sidebar-actions">
+          <button type="button" class="btn-ghost" onclick="resetDraft()" id="btnResetDesktop">清除暫存作答</button>
+        </div>
+      </aside>
+
+      <div class="main-col">
+        <section class="hero-card" id="introCard">
+          <div class="hero-badge" id="heroBadge">三部分量表 · 共 37 題</div>
+          <h1 class="hero-title" id="heroTitle">生活環境與心理特質調查</h1>
+          <div class="hero-subtitle" id="heroSubtitle">Living Environment & Psychological Traits Survey</div>
+          <div class="intro-block" id="introBlock"></div>
+          <div class="intro-meta" id="introMeta"></div>
+          <div class="hero-start-wrap">
+            <button type="button" class="btn-primary" style="width:100%" onclick="startMobileSurvey()" id="btnStartMobile"></button>
+          </div>
+        </section>
+
+        <div class="mobile-step-header" id="mobileStepHeader">
+          <select id="mobileStepSelect" aria-label="Jump to section" onchange="jumpMobileStep(this.value)" style="font-family:var(--font-sans); font-size:13px; font-weight:600; color:var(--ink); background:transparent; border:none; outline:none; cursor:pointer; max-width:72%;"></select>
+          <strong id="mobileProgressText" style="color:var(--accent)"></strong>
+        </div>
+
+        <div class="validation-banner" id="validationBanner" role="alert"></div>
+
+        <form id="surveyForm" novalidate>
+          <div id="sectionsContainer"></div>
+
+          <div class="submit-card" id="desktopSubmitCard">
+            <div class="submit-info">
+              <h3 id="submitHeading">確認並送出問卷</h3>
+              <p id="submitSub">提交後，您的回覆將自動寫入研究用 Google 試算表（問卷2回覆分頁）。</p>
+            </div>
+            <button type="submit" class="btn-primary" id="btnSubmitDesktop">提交問卷</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="result-card" id="resultCard" aria-live="polite"></section>
+  </main>
+
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <div class="mobile-bottom-inner">
+      <button type="button" class="btn-secondary" id="btnMobilePrev" onclick="mobilePrev()"></button>
+      <button type="button" class="btn-primary flex-1" id="btnMobileNext" onclick="mobileNext()"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURATION — SHARED GOOGLE APPS SCRIPT ENDPOINT (ROUTES TO TAB: 問卷2回覆)
+       ========================================================================= */
+    const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTOO-H1sZwVAqSZXPByqo9bb5rPoFRTPtFlqLGBoJ7-sL7iIqdkwoiefioUzfgZ4QG/exec";
+    const SPREADSHEET_ID = "1LtWH-8IS4QU6K16_7qQ8bMq4T3WYMpaddvVoTryCJ-0";
+    const SURVEY_ID = "survey2";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const GOOGLE_SCRIPT_URL = (urlParams.get("endpoint") || DEFAULT_GOOGLE_SCRIPT_URL).trim();
+
+    /* =========================================================================
+       BILINGUAL UI COPY
+       ========================================================================= */
+    const UI = {
+      zh: {
+        pageTitle: "生活環境與心理特質調查 | 問卷 2",
+        brandTitle: "生活環境與心理特質調查",
+        brandSub: "Living Environment & Psychological Traits Survey",
+        desktop: "電腦版",
+        mobile: "手機版",
+        heroBadge: "三部分研究問卷 · 共 37 題",
+        heroTitle: "生活環境與心理特質調查",
+        heroSubtitle: "Living Environment & Psychological Traits Survey",
+        introHeading: "問卷說明",
+        introParagraphs: [
+          "本問卷分為三個部分，旨在了解您目前的生活環境、日常習慣，以及最近三個月的心理與行為狀態。",
+          "第一部分為基本資料與生活型態（6 題）；第二部分為生活環境與日常習慣量表（15 題，1–5 分）；第三部分為近三個月自我評估量表（16 題，1–5 分）。",
+          "本問卷採匿名填寫，沒有標準答案，請依照您最真實的日常感受與直覺作答。"
+        ],
+        metaPills: ["共 3 部分（37 題）", "預估時間：約 4–6 分鐘", "匿名填寫・無標準答案"],
+        startMobile: "開始作答",
+        continueMobile: "繼續作答",
+        sidebarTitle: "問卷導覽",
+        resetDraft: "清除暫存作答",
+        resetConfirm: "確定要清除目前所有的作答紀錄並重新開始嗎？",
+        resetDone: "已清除作答紀錄",
+        completeTag: "已完成",
+        incompleteTag: "未完成",
+        submitHeading: "確認並送出問卷",
+        submitSub: "提交後，您的回覆將自動寫入研究用 Google 試算表（問卷2回覆分頁）。",
+        submitBtn: "提交問卷",
+        submittingBtn: "正在傳送至 Google 試算表...",
+        prevBtn: "上一頁",
+        nextBtn: "下一頁",
+        introBtn: "問卷說明",
+        validationMissing: (count, firstLabel) =>
+          `還有 ${count} 題尚未作答（第一個未作答：${firstLabel}），請完成後再提交。`,
+        resultTitle: "問卷提交完成",
+        resultThanks: "非常感謝您的參與！",
+        resultClosing: "您的填答將協助我們深入了解生活環境、日常節奏與個人心理特質之間的關聯。",
+        syncOk: "已成功將您的作答資料傳送至 Google 試算表（問卷2回覆）",
+        syncWarn: "本地模式：尚未設定收件端點，您可於下方下載作答備份。",
+        syncErr: "傳送至 Google 試算表時發生網路錯誤，請點擊重試或先下載備份。",
+        retryBtn: "重新傳送至 Google 試算表",
+        downloadCsv: "下載作答紀錄 (CSV)",
+        downloadJson: "下載作答紀錄 (JSON)",
+        retakeBtn: "填寫新的一份問卷",
+        summaryHeading: "您的作答分數概覽",
+        summarySub: "以下為您在第二、三部分各向度的平均分數（1–5 分，僅供自我參考）：",
+        avgUnit: "平均分 / 5",
+        toastSwitchedDesktop: "已切換為電腦版檢視",
+        toastSwitchedMobile: "已切換為手機版分頁模式",
+        toastSubmitted: "作答已成功送出！"
+      },
+      en: {
+        pageTitle: "Living Environment & Psychological Traits Survey | Survey 2",
+        brandTitle: "Environment & Mind Survey",
+        brandSub: "生活環境與心理特質調查 · 3-Part Questionnaire",
+        desktop: "Desktop",
+        mobile: "Mobile",
+        heroBadge: "3-Part Research Survey · 37 Items",
+        heroTitle: "Living Environment & Psychological Traits",
+        heroSubtitle: "生活環境與心理特質調查",
+        introHeading: "About This Questionnaire",
+        introParagraphs: [
+          "This three-part questionnaire explores your current living environment, daily habits, and psychological and behavioral experiences over the past three months.",
+          "Part 1 covers basic information and lifestyle (6 items); Part 2 assesses your living environment and habits (15 items, 1–5 scale); Part 3 assesses your psychological and behavioral traits over the past three months (16 items, 1–5 scale).",
+          "All responses are anonymous with no right or wrong answers—please answer honestly based on your real day-to-day experience."
+        ],
+        metaPills: ["3 Parts (37 Items Total)", "Est. Time: 4–6 mins", "Anonymous · No Right Answers"],
+        startMobile: "Start Survey",
+        continueMobile: "Continue Survey",
+        sidebarTitle: "Sections",
+        resetDraft: "Clear Draft",
+        resetConfirm: "Are you sure you want to clear all answers and start over?",
+        resetDone: "Draft cleared",
+        completeTag: "Done",
+        incompleteTag: "Pending",
+        submitHeading: "Review & Submit Responses",
+        submitSub: "Your responses will be saved to the designated Google Sheet (Survey 2 tab).",
+        submitBtn: "Submit Questionnaire",
+        submittingBtn: "Sending to Google Sheets...",
+        prevBtn: "Previous",
+        nextBtn: "Next",
+        introBtn: "Intro",
+        validationMissing: (count, firstLabel) =>
+          `${count} item(s) still need an answer (first unanswered: ${firstLabel}). Please complete them before submitting.`,
+        resultTitle: "Questionnaire Completed",
+        resultThanks: "Thank you for participating!",
+        resultClosing: "Your responses help us better understand the relationship between living environments, daily routines, and psychological traits.",
+        syncOk: "Your responses have been successfully saved to Google Sheets (Survey 2 tab)",
+        syncWarn: "Local preview mode: no endpoint configured. You can download a copy below.",
+        syncErr: "Network error while sending to Google Sheets. Please retry or download a backup copy.",
+        retryBtn: "Retry Sending to Google Sheets",
+        downloadCsv: "Download Responses (CSV)",
+        downloadJson: "Download Responses (JSON)",
+        retakeBtn: "Submit Another Response",
+        summaryHeading: "Your Score Overview",
+        summarySub: "Here are your average ratings across Part 2 & Part 3 dimensions (1–5 scale, for your reference):",
+        avgUnit: "avg / 5",
+        toastSwitchedDesktop: "Switched to Desktop view",
+        toastSwitchedMobile: "Switched to Mobile step-by-step mode",
+        toastSubmitted: "Responses submitted successfully!"
+      }
+    };
+
+    /* =========================================================================
+       SURVEY 2 DATA — 3 PARTS, 37 ITEMS
+       ========================================================================= */
+    const PART1_FIELDS = [
+      {
+        key: "P1_1",
+        label: { zh: "1. 年齡層", en: "1. Age Group" },
+        desc: { zh: "", en: "" },
+        options: [
+          { value: "12歲以下", label: { zh: "12歲以下", en: "Under 12" } },
+          { value: "13–15歲（國中階段）", label: { zh: "13–15歲（國中階段）", en: "13–15 (Junior High School)" } },
+          { value: "16–18歲（高中階段）", label: { zh: "16–18歲（高中階段）", en: "16–18 (High School)" } },
+          { value: "19–25歲", label: { zh: "19–25歲", en: "19–25" } },
+          { value: "26–40歲", label: { zh: "26–40歲", en: "26–40" } },
+          { value: "41–60歲", label: { zh: "41–60歲", en: "41–60" } },
+          { value: "61歲以上", label: { zh: "61歲以上", en: "61 and above" } }
+        ]
+      },
+      {
+        key: "P1_2",
+        label: { zh: "2. 目前主要身分", en: "2. Current Primary Status" },
+        desc: { zh: "", en: "" },
+        options: [
+          { value: "在學學生", label: { zh: "在學學生", en: "Student" } },
+          { value: "全職或兼職工作", label: { zh: "全職或兼職工作", en: "Full-time or Part-time Employed" } },
+          { value: "自由業或家務照顧", label: { zh: "自由業或家務照顧", en: "Freelancer / Homemaker" } },
+          { value: "退休或待業", label: { zh: "退休或待業", en: "Retired or Unemployed" } }
+        ]
+      },
+      {
+        key: "P1_3",
+        label: { zh: "3. 性別", en: "3. Gender" },
+        desc: { zh: "", en: "" },
+        options: [
+          { value: "男性", label: { zh: "男性", en: "Male" } },
+          { value: "女性", label: { zh: "女性", en: "Female" } },
+          { value: "非二元性別／其他", label: { zh: "非二元性別／其他", en: "Non-binary / Other" } },
+          { value: "不願透露", label: { zh: "不願透露", en: "Prefer not to say" } }
+        ]
+      },
+      {
+        key: "P1_4",
+        label: { zh: "4. 每日平均睡眠", en: "4. Average Daily Sleep" },
+        desc: { zh: "過去一週平均每天睡幾小時？", en: "On average, how many hours did you sleep per day over the past week?" },
+        options: [
+          { value: "6小時內", label: { zh: "6小時內", en: "Under 6 hours" } },
+          { value: "6–7小時", label: { zh: "6–7小時", en: "6–7 hours" } },
+          { value: "7–8小時", label: { zh: "7–8小時", en: "7–8 hours" } },
+          { value: "8–9小時", label: { zh: "8–9小時", en: "8–9 hours" } },
+          { value: "9小時以上", label: { zh: "9小時以上", en: "Over 9 hours" } }
+        ]
+      },
+      {
+        key: "P1_5",
+        label: { zh: "5. 每日自由時間", en: "5. Daily Free Time" },
+        desc: { zh: "扣除上學或工作後，每天能完全由自己決定怎麼運用的時間？", en: "Excluding school or work, how much time each day can you decide entirely on your own?" },
+        options: [
+          { value: "1小時內", label: { zh: "1小時內", en: "Under 1 hour" } },
+          { value: "1–3小時", label: { zh: "1–3小時", en: "1–3 hours" } },
+          { value: "3–5小時", label: { zh: "3–5小時", en: "3–5 hours" } },
+          { value: "5小時以上", label: { zh: "5小時以上", en: "Over 5 hours" } }
+        ]
+      },
+      {
+        key: "P1_6",
+        label: { zh: "6. 環境持續年資", en: "6. Duration in Current Living Environment" },
+        desc: { zh: "你在目前這樣的居住與生活環境中，已經持續多久了？", en: "How long have you been living in your current residential and lifestyle environment?" },
+        options: [
+          { value: "未滿 1 年", label: { zh: "未滿 1 年", en: "Less than 1 year" } },
+          { value: "1–3 年", label: { zh: "1–3 年", en: "1–3 years" } },
+          { value: "3–5 年", label: { zh: "3–5 年", en: "3–5 years" } },
+          { value: "5–10 年", label: { zh: "5–10 年", en: "5–10 years" } },
+          { value: "10 年以上", label: { zh: "10 年以上", en: "Over 10 years" } }
+        ]
+      }
+    ];
+
+    const PART2_ITEMS = [
+      {
+        key: "P2_1", num: 1, group: "nature",
+        text: {
+          zh: "你平均每週到戶外公園、樹林、海邊或草地活動幾次？",
+          en: "On average, how often do you spend time outdoors in parks, forests, beaches, or grassy areas each week?"
+        },
+        low: { zh: "1 = 幾乎沒有", en: "1 = Almost never" },
+        high: { zh: "5 = 幾乎每天", en: "5 = Almost every day" }
+      },
+      {
+        key: "P2_2", num: 2, group: "nature",
+        text: {
+          zh: "你平常待的地方，白天的陽光、空氣和安靜程度如何？",
+          en: "How are the daytime natural light, air circulation, and quietness of the place where you spend most of your time?"
+        },
+        low: { zh: "1 = 很暗很悶或很吵", en: "1 = Dark, stuffy, or noisy" },
+        high: { zh: "5 = 明亮通風又安靜", en: "5 = Bright, airy, and quiet" }
+      },
+      {
+        key: "P2_3", num: 3, group: "nature",
+        text: {
+          zh: "你每天睡覺與起床的時間，跟「天黑睡覺、天亮起床」一致嗎？",
+          en: "How closely do your daily sleep and wake times align with sleeping after dark and waking at dawn?"
+        },
+        low: { zh: "1 = 常日夜顛倒", en: "1 = Often reversed day/night" },
+        high: { zh: "5 = 非常規律", en: "5 = Very regular" }
+      },
+      {
+        key: "P2_4", num: 4, group: "space",
+        text: {
+          zh: "在家裡，你有「屬於自己、不會隨便被打擾」的空間或房間嗎？",
+          en: "At home, do you have a space or room of your own where you won't be casually disturbed?"
+        },
+        low: { zh: "1 = 完全沒有（與人擠一間）", en: "1 = Not at all (shared room)" },
+        high: { zh: "5 = 有獨立安靜空間", en: "5 = Private, quiet space" }
+      },
+      {
+        key: "P2_5", num: 5, group: "space",
+        text: {
+          zh: "你平常最常待的房間或書桌，東西會不會多到讓你覺得很擠很亂？",
+          en: "Is the room or desk where you spend the most time cluttered or cramped with belongings?"
+        },
+        low: { zh: "1 = 非常擁擠雜亂", en: "1 = Very cramped & cluttered" },
+        high: { zh: "5 = 寬敞整齊", en: "5 = Spacious & tidy" }
+      },
+      {
+        key: "P2_6", num: 6, group: "space",
+        text: {
+          zh: "你「睡覺的地方」和「看書／工作／用電腦的地方」有分開嗎？",
+          en: "Is your sleeping area separated from where you study, work, or use a computer?"
+        },
+        low: { zh: "1 = 完全都在同一張床或同區", en: "1 = Same bed or exact same spot" },
+        high: { zh: "5 = 在不同房間", en: "5 = In separate rooms" }
+      },
+      {
+        key: "P2_7", num: 7, group: "digital",
+        text: {
+          zh: "扣除上課或工作需要，你每天看手機、平板、電視或打電動多久？",
+          en: "Excluding school or work needs, how much time do you spend daily on phones, tablets, TV, or gaming?"
+        },
+        low: { zh: "1 = 1小時內", en: "1 = Under 1 hour" },
+        high: { zh: "5 = 6小時以上", en: "5 = Over 6 hours" }
+      },
+      {
+        key: "P2_8", num: 8, group: "digital",
+        text: {
+          zh: "你平常看手機或網路時，多半是在看「短影片／動態訊息」還是「長文章／電子書」？",
+          en: "When using your phone or the internet, do you mostly consume short-form videos/feeds or long articles/e-books?"
+        },
+        low: { zh: "1 = 幾乎都是長內容", en: "1 = Almost all long-form" },
+        high: { zh: "5 = 幾乎都是短影片與短訊", en: "5 = Almost all short videos/feeds" }
+      },
+      {
+        key: "P2_9", num: 9, group: "digital",
+        text: {
+          zh: "當你在看書、寫作業或做事時，手機或電腦跳出通知打斷你的頻率？",
+          en: "How frequently do phone or computer notifications interrupt you while reading, studying, or working?"
+        },
+        low: { zh: "1 = 幾乎不會被打斷", en: "1 = Almost never interrupted" },
+        high: { zh: "5 = 一直被打斷", en: "5 = Constantly interrupted" }
+      },
+      {
+        key: "P2_10", num: 10, group: "culture",
+        text: {
+          zh: "在你的學校、工作場所或生活圈，大家是不是只看「成績／表現／賺多少」來評價一個人？",
+          en: "In your school, workplace, or social circle, do people judge others solely by grades, performance, or income?"
+        },
+        low: { zh: "1 = 不會（看重多元優點）", en: "1 = No (values diverse strengths)" },
+        high: { zh: "5 = 非常會（只看單一表現）", en: "5 = Strongly yes (single metric)" }
+      },
+      {
+        key: "P2_11", num: 11, group: "culture",
+        text: {
+          zh: "在你的學校、家裡或工作規定中，你可以自己做決定、不怕做錯事的空間大嗎？",
+          en: "Within the rules at school, home, or work, how much room do you have to make your own choices without fearing mistakes?"
+        },
+        low: { zh: "1 = 規定極嚴、不能犯錯", en: "1 = Strict rules, no mistakes" },
+        high: { zh: "5 = 很自由、允許嘗試", en: "5 = Very free, trial encouraged" }
+      },
+      {
+        key: "P2_12", num: 12, group: "culture",
+        text: {
+          zh: "你平常接觸到的人，大家的想法和生活背景是不是幾乎都一樣？",
+          en: "How diverse are the perspectives and life backgrounds of the people you interact with regularly?"
+        },
+        low: { zh: "1 = 幾乎都一模一樣", en: "1 = Almost all identical" },
+        high: { zh: "5 = 非常多元不同", en: "5 = Very diverse" }
+      },
+      {
+        key: "P2_13", num: 13, group: "support",
+        text: {
+          zh: "你跟住在一起的家人（或每天最親近的人）平時講話相處的氣氛如何？",
+          en: "What is the everyday atmosphere like when talking and spending time with family or the people closest to you?"
+        },
+        low: { zh: "1 = 常吵架或不講話", en: "1 = Frequent conflict or silence" },
+        high: { zh: "5 = 常聊天且互相支持", en: "5 = Warm talks & mutual support" }
+      },
+      {
+        key: "P2_14", num: 14, group: "support",
+        text: {
+          zh: "當你遇到困難或心情不好時，身邊有人會認真聽你說、幫你嗎？",
+          en: "When you face difficulties or feel down, is there someone around who will genuinely listen and help?"
+        },
+        low: { zh: "1 = 完全沒有人", en: "1 = No one at all" },
+        high: { zh: "5 = 隨時都有人能幫我", en: "5 = Always someone to help" }
+      },
+      {
+        key: "P2_15", num: 15, group: "support",
+        text: {
+          zh: "身邊親近的人會尊重你的想法，不會強迫你照他的意思做嗎？",
+          en: "Do the people close to you respect your opinions without forcing you to do things their way?"
+        },
+        low: { zh: "1 = 常被強迫或控制", en: "1 = Often forced or controlled" },
+        high: { zh: "5 = 非常尊重我", en: "5 = Deeply respects me" }
+      }
+    ];
+
+    const PART3_ITEMS = [
+      {
+        key: "P3_1", num: 1,
+        text: {
+          zh: "昨天或前天學到的東西、看過的書或發生的小事，我能清楚記住細節",
+          en: "I can clearly recall details of things I learned, read, or small events from the past couple of days."
+        }
+      },
+      {
+        key: "P3_2", num: 2,
+        text: {
+          zh: "我常常剛轉頭就忘記自己本來要做什麼，一定要靠手機記或別人提醒",
+          en: "I often forget what I was about to do right away and must rely on phone notes or others to remind me."
+        }
+      },
+      {
+        key: "P3_3", num: 3,
+        text: {
+          zh: "遇到比較難想的問題時，我能靜下心慢慢把原因和步驟想清楚",
+          en: "When facing a complex problem, I can stay calm and carefully work through the causes and steps."
+        }
+      },
+      {
+        key: "P3_4", num: 4,
+        text: {
+          zh: "我看稍微長一點的文字就會覺得沒耐心，只想看重點或懶人包",
+          en: "I quickly lose patience reading slightly longer texts and prefer bullet points or quick summaries."
+        }
+      },
+      {
+        key: "P3_5", num: 5,
+        text: {
+          zh: "遇到沒去過的地方或突然改變的計畫時，我通常覺得新鮮、能很快適應",
+          en: "When visiting unfamiliar places or facing sudden plan changes, I usually find it exciting and adapt quickly."
+        }
+      },
+      {
+        key: "P3_6", num: 6,
+        text: {
+          zh: "我比較容易緊張或擔心還沒發生的壞事，不太喜歡變化",
+          en: "I tend to feel anxious or worry about bad things that haven't happened yet, and dislike change."
+        }
+      },
+      {
+        key: "P3_7", num: 7,
+        text: {
+          zh: "當我生氣、難過或很想做某件事時，我通常能立刻發現「我現在為什麼會這樣」",
+          en: "When I feel angry, sad, or strongly drawn to do something, I can usually notice right away why I feel that way."
+        }
+      },
+      {
+        key: "P3_8", num: 8,
+        text: {
+          zh: "我常覺得每天時間一下子就過去了，好像只是照著習慣在過日子，沒特別想自己在幹嘛",
+          en: "I often feel days slip by on autopilot, just following routines without really thinking about what I am doing."
+        }
+      },
+      {
+        key: "P3_9", num: 9,
+        text: {
+          zh: "我覺得「贏過別人、拿到好成績或賺大錢」，比「過得開心或幫助別人」更重要",
+          en: "I feel that winning, getting top grades, or making lots of money matters more than being happy or helping others."
+        }
+      },
+      {
+        key: "P3_10", num: 10,
+        text: {
+          zh: "只要是我認為對的事，就算跟大家想法不一樣，我也會堅持自己的選擇",
+          en: "As long as I believe something is right, I stick to my choice even when others disagree."
+        }
+      },
+      {
+        key: "P3_11", num: 11,
+        text: {
+          zh: "看到感人的故事或別人難過時，我很容易感受到對方的心情",
+          en: "When I see a moving story or someone feeling sad, I easily feel what they are going through."
+        }
+      },
+      {
+        key: "P3_12", num: 12,
+        text: {
+          zh: "我常常覺得心裡空空的，好像很少有什麼事情能讓我真正覺得開心或感動",
+          en: "I often feel hollow inside, as if very few things can genuinely make me feel happy or moved."
+        }
+      },
+      {
+        key: "P3_13", num: 13,
+        text: {
+          zh: "我至少有 2 個以上可以放心說出心裡話、不用假裝的朋友或家人",
+          en: "I have at least two friends or family members I can speak openly with without pretending."
+        }
+      },
+      {
+        key: "P3_14", num: 14,
+        text: {
+          zh: "跟別人相處時我會保持距離，不太敢讓別人知道我真實的想法",
+          en: "I keep my distance around others and hesitate to let people know my true thoughts."
+        }
+      },
+      {
+        key: "P3_15", num: 15,
+        text: {
+          zh: "在班上、公司或朋友圈裡，我覺得自己是有位置、被大家接納的一份子",
+          en: "In my class, workplace, or friend group, I feel I belong and am genuinely accepted."
+        }
+      },
+      {
+        key: "P3_16", num: 16,
+        text: {
+          zh: "我常覺得自己跟周圍的人格格不入，像是一個站在旁邊看的「外人」",
+          en: "I often feel out of place with the people around me, like an outsider watching from the sidelines."
+        }
+      }
+    ];
+
+    /* Sections definition for clean navigation & mobile pagination (7 bite-sized pages) */
+    const SECTIONS = [
+      {
+        id: 1, part: 1, type: "demo",
+        badge: { zh: "第一部分", en: "Part 1" },
+        title: { zh: "基本資料與生活型態", en: "Basic Info & Lifestyle" },
+        short: { zh: "第一部分 · 基本資料", en: "Part 1 · Basic Info" },
+        note: { zh: "以下基本資料僅供匿名統計分析使用，請選擇最符合您目前狀況的選項。", en: "Used for anonymous statistical analysis only. Please select the option that best describes you." },
+        items: PART1_FIELDS
+      },
+      {
+        id: 2, part: 2, type: "likert2",
+        badge: { zh: "第二部分 (1/3)", en: "Part 2 (1/3)" },
+        title: { zh: "自然節律與居住空間（第 1–6 題）", en: "Nature, Rhythm & Living Space (Q1–Q6)" },
+        short: { zh: "第二部分 · 環境空間 (1–6)", en: "Part 2 · Space (1–6)" },
+        note: { zh: "請依據您目前的真實生活環境評分（1–5 分），每題下方均標示 1 分與 5 分的意義。", en: "Rate your actual current living environment from 1 to 5 using the anchor descriptions below each item." },
+        items: PART2_ITEMS.slice(0, 6)
+      },
+      {
+        id: 3, part: 2, type: "likert2",
+        badge: { zh: "第二部分 (2/3)", en: "Part 2 (2/3)" },
+        title: { zh: "數位使用與環境氛圍（第 7–12 題）", en: "Digital Habits & Social Climate (Q7–Q12)" },
+        short: { zh: "第二部分 · 數位與氛圍 (7–12)", en: "Part 2 · Digital & Climate (7–12)" },
+        note: { zh: "請依據您平常使用數位裝置與所處學校／職場環境的真實情況評分（1–5 分）。", en: "Rate your typical digital habits and school/work environment from 1 to 5." },
+        items: PART2_ITEMS.slice(6, 12)
+      },
+      {
+        id: 4, part: 2, type: "likert2",
+        badge: { zh: "第二部分 (3/3)", en: "Part 2 (3/3)" },
+        title: { zh: "親密關係與情感支持（第 13–15 題）", en: "Close Relationships & Support (Q13–Q15)" },
+        short: { zh: "第二部分 · 關係支持 (13–15)", en: "Part 2 · Support (13–15)" },
+        note: { zh: "請依據您與家人或身邊最親近之人的相處經驗評分（1–5 分）。", en: "Rate your everyday interactions with family or those closest to you from 1 to 5." },
+        items: PART2_ITEMS.slice(12, 15)
+      },
+      {
+        id: 5, part: 3, type: "likert3",
+        badge: { zh: "第三部分 (1/3)", en: "Part 3 (1/3)" },
+        title: { zh: "記憶、專注與適應力（第 1–6 題）", en: "Memory, Focus & Adaptability (Q1–Q6)" },
+        short: { zh: "第三部分 · 記憶專注 (1–6)", en: "Part 3 · Focus (1–6)" },
+        note: { zh: "請依「最近三個月的真實狀況」作答（1 = 非常不同意，5 = 非常同意）。", en: "Answer based on your real experience over the past 3 months (1 = Strongly Disagree, 5 = Strongly Agree)." },
+        items: PART3_ITEMS.slice(0, 6)
+      },
+      {
+        id: 6, part: 3, type: "likert3",
+        badge: { zh: "第三部分 (2/3)", en: "Part 3 (2/3)" },
+        title: { zh: "自我覺察、價值與情感（第 7–12 題）", en: "Self-Awareness, Values & Emotion (Q7–Q12)" },
+        short: { zh: "第三部分 · 覺察情感 (7–12)", en: "Part 3 · Values (7–12)" },
+        note: { zh: "請依「最近三個月的真實狀況」作答（1 = 非常不同意，5 = 非常同意）。", en: "Answer based on your real experience over the past 3 months (1 = Strongly Disagree, 5 = Strongly Agree)." },
+        items: PART3_ITEMS.slice(6, 12)
+      },
+      {
+        id: 7, part: 3, type: "likert3",
+        badge: { zh: "第三部分 (3/3)", en: "Part 3 (3/3)" },
+        title: { zh: "人際連結與社會歸屬（第 13–16 題）", en: "Social Connection & Belonging (Q13–Q16)" },
+        short: { zh: "第三部分 · 人際歸屬 (13–16)", en: "Part 3 · Belonging (13–16)" },
+        note: { zh: "請依「最近三個月的真實狀況」作答（1 = 非常不同意，5 = 非常同意）。", en: "Answer based on your real experience over the past 3 months (1 = Strongly Disagree, 5 = Strongly Agree)." },
+        items: PART3_ITEMS.slice(12, 16)
+      }
+    ];
+
+    const PART3_LOW = { zh: "1 = 非常不同意", en: "1 = Strongly Disagree" };
+    const PART3_HIGH = { zh: "5 = 非常同意", en: "5 = Strongly Agree" };
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    const STORAGE_KEY = "env_mind_survey_v1";
+
+    let state = {
+      lang: "zh",
+      viewMode: window.innerWidth < 768 ? "mobile" : "desktop",
+      mobileStep: 0, // 0 = intro, 1..7 = SECTIONS
+      answers: {},   // { P1_1: "19–25歲", P2_1: "4", P3_1: "5", ... }
+      startedAt: Date.now(),
+      submitted: false,
+      lastPayload: null,
+      syncState: null
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.lang === "zh" || parsed.lang === "en") state.lang = parsed.lang;
+        if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+        if (typeof parsed.startedAt === "number") state.startedAt = parsed.startedAt;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          answers: state.answers,
+          startedAt: state.startedAt
+        }));
+      } catch (e) {}
+    }
+
+    function getTotalItems() {
+      return PART1_FIELDS.length + PART2_ITEMS.length + PART3_ITEMS.length;
+    }
+
+    function getAnsweredCount() {
+      let n = 0;
+      for (const sec of SECTIONS) {
+        for (const item of sec.items) {
+          if (state.answers[item.key]) n++;
+        }
+      }
+      return n;
+    }
+
+    function getSectionProgress(sec) {
+      let done = 0;
+      for (const item of sec.items) {
+        if (state.answers[item.key]) done++;
+      }
+      return { done, total: sec.items.length, complete: done === sec.items.length };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       RENDERING
+       ========================================================================= */
+    function renderAll() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+      document.title = t.pageTitle;
+
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("lblDesktop").textContent = t.desktop;
+      document.getElementById("lblMobile").textContent = t.mobile;
+
+      document.getElementById("btnLangZh").classList.toggle("active", state.lang === "zh");
+      document.getElementById("btnLangEn").classList.toggle("active", state.lang === "en");
+      document.getElementById("btnModeDesktop").classList.toggle("active", state.viewMode === "desktop");
+      document.getElementById("btnModeMobile").classList.toggle("active", state.viewMode === "mobile");
+      document.body.classList.toggle("mode-mobile", state.viewMode === "mobile");
+
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("introBlock").innerHTML =
+        `<h2>${escapeHtml(t.introHeading)}</h2>` +
+        t.introParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+      document.getElementById("introMeta").innerHTML =
+        t.metaPills.map((m) => `<span class="meta-pill">${escapeHtml(m)}</span>`).join("");
+
+      const answered = getAnsweredCount();
+      const total = getTotalItems();
+      document.getElementById("btnStartMobile").textContent =
+        answered > 0 ? `${t.continueMobile} (${answered}/${total})` : t.startMobile;
+
+      document.getElementById("sidebarTitle").textContent = t.sidebarTitle;
+      document.getElementById("btnResetDesktop").textContent = t.resetDraft;
+      document.getElementById("submitHeading").textContent = t.submitHeading;
+      document.getElementById("submitSub").textContent = t.submitSub;
+      document.getElementById("btnSubmitDesktop").textContent = t.submitBtn;
+
+      renderSections();
+      renderSidebarAndProgress();
+      updateVisibilityForMode();
+
+      if (state.submitted) renderResultCard();
+    }
+
+    function renderSections() {
+      const t = UI[state.lang];
+      const container = document.getElementById("sectionsContainer");
+
+      container.innerHTML = SECTIONS.map((sec) => {
+        const prog = getSectionProgress(sec);
+        const isWarm = sec.part === 3;
+
+        let bodyHtml = "";
+        if (sec.type === "demo") {
+          bodyHtml = `<div class="demo-list">` + sec.items.map((field) => {
+            const val = state.answers[field.key] || "";
+            const chipsHtml = field.options.map((opt) => {
+              const isSel = val === opt.value;
+              return `
+                <button
+                  type="button"
+                  class="demo-chip ${isSel ? "selected" : ""}"
+                  data-key="${field.key}"
+                  data-value="${escapeHtml(opt.value)}"
+                  onclick="selectAnswer('${field.key}', '${escapeHtml(opt.value)}', 'demo')"
+                  aria-pressed="${isSel}"
+                >
+                  <span class="radio-indicator" aria-hidden="true"></span>
+                  <span>${escapeHtml(opt.label[state.lang])}</span>
+                </button>
+              `;
+            }).join("");
+            return `
+              <div class="demo-group ${val ? "answered" : ""}" id="item_${field.key}">
+                <div class="demo-label">${escapeHtml(field.label[state.lang])} <span style="color:var(--warm)">*</span></div>
+                ${field.desc[state.lang] ? `<div class="demo-desc">${escapeHtml(field.desc[state.lang])}</div>` : ""}
+                <div class="demo-chips">${chipsHtml}</div>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        } else {
+          bodyHtml = `<div class="likert-list">` + sec.items.map((item) => {
+            const val = state.answers[item.key] || "";
+            const lowTxt = sec.type === "likert2" ? item.low[state.lang] : PART3_LOW[state.lang];
+            const highTxt = sec.type === "likert2" ? item.high[state.lang] : PART3_HIGH[state.lang];
+            const prefix = sec.part === 2 ? `2-${item.num}` : `3-${item.num}`;
+
+            const buttonsHtml = [1, 2, 3, 4, 5].map((score) => {
+              const sStr = String(score);
+              const isSel = val === sStr;
+              return `
+                <button
+                  type="button"
+                  class="scale-btn ${isSel ? "selected" : ""} ${isSel && isWarm ? "warm-selected" : ""}"
+                  data-key="${item.key}"
+                  data-value="${sStr}"
+                  onclick="selectAnswer('${item.key}', '${sStr}', '${sec.type}')"
+                  aria-pressed="${isSel}"
+                >${score}</button>
+              `;
+            }).join("");
+
+            return `
+              <div class="likert-card ${val ? "answered" : ""}" id="item_${item.key}">
+                <div class="likert-head">
+                  <span class="q-badge ${isWarm ? "warm-badge" : ""}">${prefix}</span>
+                  <div class="likert-question">${escapeHtml(item.text[state.lang])}</div>
+                </div>
+                <div class="scale-row" role="radiogroup" aria-label="${escapeHtml(item.text[state.lang])}">${buttonsHtml}</div>
+                <div class="scale-anchors">
+                  <span class="anchor-left">${escapeHtml(lowTxt)}</span>
+                  <span class="anchor-right">${escapeHtml(highTxt)}</span>
+                </div>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        }
+
+        return `
+          <section class="part-section" id="section_${sec.id}" data-sid="${sec.id}">
+            <div class="section-header">
+              <div class="section-eyebrow">
+                <span class="section-num ${isWarm ? "part-warm" : ""}">${escapeHtml(sec.badge[state.lang])}</span>
+                <span class="section-theme">${escapeHtml(sec.title[state.lang])}</span>
+              </div>
+              <span class="section-status ${prog.complete ? "complete" : ""}" id="status_${sec.id}">
+                ${prog.complete ? "✓ " + escapeHtml(t.completeTag) : `${prog.done} / ${prog.total}`}
+              </span>
+            </div>
+            <div class="part-note ${isWarm ? "warm-note" : ""}">${escapeHtml(sec.note[state.lang])}</div>
+            ${bodyHtml}
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderSidebarAndProgress() {
+      const total = getTotalItems();
+      const answered = getAnsweredCount();
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("sidebarCount").textContent = `${answered} / ${total}`;
+
+      document.getElementById("sidebarNav").innerHTML = SECTIONS.map((sec) => {
+        const prog = getSectionProgress(sec);
+        return `
+          <li class="nav-item">
+            <button type="button" class="${prog.complete ? "done" : ""}" onclick="jumpToSection(${sec.id})">
+              <span class="nav-item-left">
+                <span class="nav-num">${prog.complete ? "✓" : sec.id}</span>
+                <span class="nav-label">${escapeHtml(sec.short[state.lang])}</span>
+              </span>
+              <span class="nav-frac">${prog.done}/${prog.total}</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      const mobileProg = document.getElementById("mobileProgressText");
+      if (mobileProg) mobileProg.textContent = `${answered} / ${total}`;
+    }
+
+    function updateVisibilityForMode() {
+      const workspace = document.getElementById("surveyWorkspace");
+      const resultCard = document.getElementById("resultCard");
+      const introCard = document.getElementById("introCard");
+      const stepHeader = document.getElementById("mobileStepHeader");
+      const bottomBar = document.getElementById("mobileBottomBar");
+
+      if (state.submitted) {
+        workspace.classList.add("hidden");
+        bottomBar.classList.remove("active");
+        stepHeader.classList.remove("active");
+        resultCard.classList.add("visible");
+        return;
+      }
+
+      workspace.classList.remove("hidden");
+      resultCard.classList.remove("visible");
+
+      const sections = document.querySelectorAll(".part-section");
+      if (state.viewMode === "desktop") {
+        introCard.classList.remove("hidden");
+        sections.forEach((el) => el.classList.remove("hidden"));
+        stepHeader.classList.remove("active");
+        bottomBar.classList.remove("active");
+      } else {
+        if (state.mobileStep === 0) {
+          introCard.classList.remove("hidden");
+          sections.forEach((el) => el.classList.add("hidden"));
+          stepHeader.classList.remove("active");
+          bottomBar.classList.remove("active");
+        } else {
+          introCard.classList.add("hidden");
+          sections.forEach((el) => {
+            const sid = Number(el.dataset.sid);
+            el.classList.toggle("hidden", sid !== state.mobileStep);
+          });
+          stepHeader.classList.add("active");
+          bottomBar.classList.add("active");
+          updateMobileControls();
+        }
+      }
+    }
+
+    function updateMobileControls() {
+      const t = UI[state.lang];
+      const stepSelect = document.getElementById("mobileStepSelect");
+      const prevBtn = document.getElementById("btnMobilePrev");
+      const nextBtn = document.getElementById("btnMobileNext");
+
+      stepSelect.innerHTML = SECTIONS.map((sec) => {
+        const prog = getSectionProgress(sec);
+        const mark = prog.complete ? "✓ " : "";
+        return `<option value="${sec.id}" ${sec.id === state.mobileStep ? "selected" : ""}>${escapeHtml(mark + sec.short[state.lang])}</option>`;
+      }).join("");
+
+      prevBtn.textContent = state.mobileStep === 1 ? t.introBtn : t.prevBtn;
+      nextBtn.textContent = state.mobileStep === SECTIONS.length ? t.submitBtn : t.nextBtn;
+    }
+
+    /* =========================================================================
+       INTERACTIONS
+       ========================================================================= */
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      saveState();
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      if (state.viewMode === mode) return;
+      state.viewMode = mode;
+      const t = UI[state.lang];
+      if (mode === "mobile" && state.mobileStep === 0 && getAnsweredCount() > 0) {
+        const firstIncomplete = SECTIONS.find((s) => !getSectionProgress(s).complete);
+        state.mobileStep = firstIncomplete ? firstIncomplete.id : SECTIONS.length;
+      }
+      renderAll();
+      showToast(mode === "desktop" ? t.toastSwitchedDesktop : t.toastSwitchedMobile);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startMobileSurvey() {
+      const firstIncomplete = SECTIONS.find((s) => !getSectionProgress(s).complete);
+      state.mobileStep = firstIncomplete ? firstIncomplete.id : 1;
+      updateVisibilityForMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpMobileStep(val) {
+      const n = Number(val);
+      if (n >= 1 && n <= SECTIONS.length) {
+        clearValidationBanner();
+        state.mobileStep = n;
+        updateVisibilityForMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function mobilePrev() {
+      clearValidationBanner();
+      if (state.mobileStep > 0) {
+        state.mobileStep -= 1;
+        updateVisibilityForMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function mobileNext() {
+      clearValidationBanner();
+      if (state.mobileStep < SECTIONS.length) {
+        state.mobileStep += 1;
+        updateVisibilityForMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        handleSubmit();
+      }
+    }
+
+    function jumpToSection(sid) {
+      const el = document.getElementById(`section_${sid}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function selectAnswer(key, value, type) {
+      state.answers[key] = value;
+      saveState();
+      clearValidationBanner();
+
+      const itemEl = document.getElementById(`item_${key}`);
+      if (itemEl) {
+        itemEl.classList.add("answered");
+        itemEl.classList.remove("error-highlight");
+        const selector = type === "demo" ? ".demo-chip" : ".scale-btn";
+        const isWarm = type === "likert3";
+        itemEl.querySelectorAll(selector).forEach((btn) => {
+          const isSel = btn.dataset.value === value;
+          btn.classList.toggle("selected", isSel);
+          if (isWarm) btn.classList.toggle("warm-selected", isSel);
+          btn.setAttribute("aria-pressed", String(isSel));
+        });
+      }
+
+      const sec = SECTIONS.find((s) => s.items.some((i) => i.key === key));
+      if (sec) {
+        const prog = getSectionProgress(sec);
+        const badge = document.getElementById(`status_${sec.id}`);
+        const t = UI[state.lang];
+        if (badge) {
+          badge.classList.toggle("complete", prog.complete);
+          badge.textContent = prog.complete ? `✓ ${t.completeTag}` : `${prog.done} / ${prog.total}`;
+        }
+      }
+
+      renderSidebarAndProgress();
+      if (state.viewMode === "mobile" && state.mobileStep > 0) updateMobileControls();
+    }
+
+    function resetDraft() {
+      const t = UI[state.lang];
+      if (!confirm(t.resetConfirm)) return;
+      state.answers = {};
+      state.startedAt = Date.now();
+      state.mobileStep = 0;
+      localStorage.removeItem(STORAGE_KEY);
+      renderAll();
+      showToast(t.resetDone);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearValidationBanner() {
+      const banner = document.getElementById("validationBanner");
+      banner.classList.remove("visible");
+      banner.textContent = "";
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    /* =========================================================================
+       VALIDATION & SUBMISSION
+       ========================================================================= */
+    function buildPayload() {
+      const durationSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+      const payload = {
+        surveyId: SURVEY_ID,
+        submissionId: `s2_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        submittedAt: new Date().toISOString(),
+        language: state.lang === "zh" ? "繁體中文" : "English",
+        viewMode: state.viewMode,
+        durationSeconds: durationSec,
+        spreadsheetId: SPREADSHEET_ID
+      };
+      for (const sec of SECTIONS) {
+        for (const item of sec.items) {
+          payload[item.key] = state.answers[item.key] || "";
+        }
+      }
+      return payload;
+    }
+
+    function validateBeforeSubmit() {
+      const t = UI[state.lang];
+      const missing = [];
+      for (const sec of SECTIONS) {
+        for (const item of sec.items) {
+          if (!state.answers[item.key]) {
+            const label = sec.type === "demo"
+              ? item.label[state.lang]
+              : `${sec.badge[state.lang]} #${item.num}`;
+            missing.push({ sid: sec.id, key: item.key, label });
+          }
+        }
+      }
+
+      if (missing.length > 0) {
+        const first = missing[0];
+        const banner = document.getElementById("validationBanner");
+        banner.textContent = t.validationMissing(missing.length, first.label);
+        banner.classList.add("visible");
+
+        if (state.viewMode === "mobile") {
+          state.mobileStep = first.sid;
+          updateVisibilityForMode();
+        }
+
+        setTimeout(() => {
+          const el = document.getElementById(`item_${first.key}`);
+          if (el) {
+            el.classList.add("error-highlight");
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 60);
+        return false;
+      }
+      return true;
+    }
+
+    async function sendToGoogleSheets(payload) {
+      if (!GOOGLE_SCRIPT_URL) return "warn";
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return "ok";
+      } catch (err) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          return "ok";
+        } catch (err2) {
+          console.error("Submission error:", err2);
+          return "err";
+        }
+      }
+    }
+
+    async function handleSubmit(e) {
+      if (e) e.preventDefault();
+      if (!validateBeforeSubmit()) return;
+
+      const t = UI[state.lang];
+      const desktopBtn = document.getElementById("btnSubmitDesktop");
+      const mobileNextBtn = document.getElementById("btnMobileNext");
+
+      desktopBtn.disabled = true;
+      desktopBtn.innerHTML = `<span class="spinner"></span><span>${escapeHtml(t.submittingBtn)}</span>`;
+      mobileNextBtn.disabled = true;
+      mobileNextBtn.innerHTML = `<span class="spinner"></span><span>${escapeHtml(t.submittingBtn)}</span>`;
+
+      const payload = buildPayload();
+      const syncStatus = await sendToGoogleSheets(payload);
+
+      state.lastPayload = payload;
+      state.syncState = syncStatus;
+      state.submitted = true;
+      localStorage.removeItem(STORAGE_KEY);
+
+      desktopBtn.disabled = false;
+      mobileNextBtn.disabled = false;
+
+      renderAll();
+      if (syncStatus === "ok") showToast(t.toastSubmitted);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function retrySync() {
+      if (!state.lastPayload) return;
+      state.syncState = await sendToGoogleSheets(state.lastPayload);
+      renderResultCard();
+    }
+
+    function avgKeys(keys) {
+      const nums = keys.map((k) => Number(state.answers[k])).filter((v) => !isNaN(v) && v > 0);
+      if (!nums.length) return "—";
+      return (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1);
+    }
+
+    function renderResultCard() {
+      const t = UI[state.lang];
+      const card = document.getElementById("resultCard");
+
+      const syncText =
+        state.syncState === "ok" ? t.syncOk :
+        state.syncState === "warn" ? t.syncWarn : t.syncErr;
+      const syncIcon =
+        state.syncState === "ok" ? "✓" :
+        state.syncState === "warn" ? "ℹ" : "!";
+
+      const dims = [
+        { label: { zh: "自然與作息 (2-1~3)", en: "Nature & Rhythm (2-1~3)" }, val: avgKeys(["P2_1", "P2_2", "P2_3"]) },
+        { label: { zh: "居住空間品質 (2-4~6)", en: "Living Space (2-4~6)" }, val: avgKeys(["P2_4", "P2_5", "P2_6"]) },
+        { label: { zh: "數位碎片干擾 (2-7~9)", en: "Digital Load (2-7~9)" }, val: avgKeys(["P2_7", "P2_8", "P2_9"]) },
+        { label: { zh: "親密支持氛圍 (2-13~15)", en: "Close Support (2-13~15)" }, val: avgKeys(["P2_13", "P2_14", "P2_15"]) },
+        { label: { zh: "近三月正向特質 (3 奇數題)", en: "Part 3 Odd Items" }, val: avgKeys(["P3_1", "P3_3", "P3_5", "P3_7", "P3_10", "P3_11", "P3_13", "P3_15"]) },
+        { label: { zh: "近三月負荷指標 (3 偶數/壓力題)", en: "Part 3 Load Items" }, val: avgKeys(["P3_2", "P3_4", "P3_6", "P3_8", "P3_9", "P3_12", "P3_14", "P3_16"]) }
+      ];
+
+      const summaryHtml = dims.map((d) => `
+        <div class="summary-item">
+          <div class="summary-label">${escapeHtml(d.label[state.lang])}</div>
+          <div class="summary-score">${d.val} <span class="summary-sub">${escapeHtml(t.avgUnit)}</span></div>
+        </div>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="result-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="result-title">${escapeHtml(t.resultTitle)}</h2>
+        <p class="result-lead"><strong>${escapeHtml(t.resultThanks)}</strong> ${escapeHtml(t.resultClosing)}</p>
+
+        <div class="sync-status ${state.syncState || "warn"}">
+          <span>${syncIcon}</span>
+          <span>${escapeHtml(syncText)}</span>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:4px;">${escapeHtml(t.summaryHeading)}</h3>
+        <p style="font-size:13px; color:var(--ink-muted);">${escapeHtml(t.summarySub)}</p>
+        <div class="summary-grid">${summaryHtml}</div>
+
+        <div class="result-actions">
+          ${state.syncState === "err" ? `<button type="button" class="btn-primary" onclick="retrySync()">${escapeHtml(t.retryBtn)}</button>` : ""}
+          <button type="button" class="btn-secondary" onclick="downloadCSV()">${escapeHtml(t.downloadCsv)}</button>
+          <button type="button" class="btn-secondary" onclick="downloadJSON()">${escapeHtml(t.downloadJson)}</button>
+          <button type="button" class="btn-ghost" onclick="retakeSurvey()">${escapeHtml(t.retakeBtn)}</button>
+        </div>
+      `;
+    }
+
+    function downloadJSON() {
+      if (!state.lastPayload) return;
+      const blob = new Blob([JSON.stringify(state.lastPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      triggerDownload(blob, `environment-mind-survey-${Date.now()}.json`);
+    }
+
+    function downloadCSV() {
+      if (!state.lastPayload) return;
+      const keys = Object.keys(state.lastPayload);
+      const escapeCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = "\uFEFF" + keys.map(escapeCsv).join(",") + "\n" + keys.map((k) => escapeCsv(state.lastPayload[k])).join(",");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      triggerDownload(blob, `environment-mind-survey-${Date.now()}.csv`);
+    }
+
+    function triggerDownload(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+
+    function retakeSurvey() {
+      state.answers = {};
+      state.startedAt = Date.now();
+      state.submitted = false;
+      state.lastPayload = null;
+      state.syncState = null;
+      state.mobileStep = 0;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    document.getElementById("surveyForm").addEventListener("submit", handleSubmit);
+    loadSavedState();
+    renderAll();
+  </script>
+</body>
+</html>
